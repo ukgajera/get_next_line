@@ -6,9 +6,13 @@
 /*   By: umgajera <umgajera@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 13:48:04 by umgajera          #+#    #+#             */
-/*   Updated: 2026/11/29 13:48:56 by umgajera         ###   ########.fr       */
+/*   Updated: 2026/11/29 18:06:55 by umgajera         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
+char	*get_next_line(int fd)
+{
+
+}
