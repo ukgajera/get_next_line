@@ -6,7 +6,7 @@
 /*   By: umgajera <umgajera@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 13:46:34 by umgajera          #+#    #+#             */
-/*   Updated: 2026/12/03 12:06:17 by umgajera         ###   ########.fr       */
+/*   Updated: 2026/12/03 12:07:39 by umgajera         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,7 @@ size_t	ft_strlen(const char *s);
 char	*ft_strchr(const char *s, int c);
 char	*ft_strjoin(char const *s1, char const *s2);
 char	*ft_substr(char const *s, unsigned int start, size_t len);
+char	*ft_strdup(const char *s);
 
 size_t	ft_strlen(const char *s)
 {
@@ -94,3 +95,22 @@ char	*ft_substr(char const *s, unsigned int start, size_t len)
 	return (sub);
 }
 
+char	*ft_strdup(const char *s)
+{
+	char	*tmpstr;
+	int		size;
+	int		i;
+
+	size = ft_strlen(s) + 1;
+	tmpstr = (char *)malloc(size);
+	if (!tmpstr)
+		return (0);
+	i = 0;
+	while (i < size)
+	{
+		tmpstr[i] = s[i];
+		i++;
+	}
+	tmpstr[i] = '\0';
+	return (tmpstr);
+}
