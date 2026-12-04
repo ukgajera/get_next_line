@@ -6,7 +6,7 @@
 /*   By: umgajera <umgajera@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 13:46:34 by umgajera          #+#    #+#             */
-/*   Updated: 2026/12/03 12:07:39 by umgajera         ###   ########.fr       */
+/*   Updated: 2026/12/04 15:38:57 by umgajera         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,8 @@ size_t	ft_strlen(const char *s)
 {
 	size_t	i;
 
+	if (*s == NULL)
+		return (0);
 	i = 0;
 	while (s[i] != '\0')
 		i++;
@@ -33,13 +35,15 @@ char	*ft_strchr(const char *s, int c)
 	int	i;
 
 	i = 0;
+	if (*s == NULL)
+		return (NULL, '\n');
 	while (s[i] != '\0')
 	{
 		if (s[i] == (char)c)
 			return ((char *)s + i);
 		i++;
 	}
-	if (s[i] == '\0' && (char)c == '\0')
+	if ((char)c == '\0')
 		return ((char *)s + i);
 	return (NULL);
 }

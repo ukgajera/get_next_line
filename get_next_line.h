@@ -6,12 +6,16 @@
 /*   By: umgajera <umgajera@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 13:46:50 by umgajera          #+#    #+#             */
-/*   Updated: 2026/12/03 12:07:50 by umgajera         ###   ########.fr       */
+/*   Updated: 2026/12/03 12:16:53 by umgajera         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef GET_NEXT_LINE_H
 # define GET_NEXT_LINE_H
+
+# ifndef BUFFER_SIZE
+#  define BUFFER_SIZE 42
+# endif
 
 # include <stdlib.h>
 # include <stdio.h>
