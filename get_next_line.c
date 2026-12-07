@@ -6,43 +6,67 @@
 /*   By: umgajera <umgajera@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 13:48:04 by umgajera          #+#    #+#             */
-/*   Updated: 2026/12/04 16:45:56 by umgajera         ###   ########.fr       */
+/*   Updated: 2026/12/07 17:02:46 by umgajera         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-void	*ft_calloc(size_t nmemb, size_t size)
-{
-	char	*temp;
-	size_t	i;
-	size_t	len;
 
-	temp = (char *)malloc(nmemb * size);
-	if (!temp)
-		return (NULL);
-	i = 0;
-	len = nmemb * size;
-	while (i < len)
+static char	*write_line(int fd, char *line)
+{
+	char	*buffer;
+	size_t	byte;
+
+	buffer = malloc(BUFFER_SIZE + 1);
+	if (!buffer)
 	{
-		temp[i] = '\0';
-		i++;
+		free(buffer);
+		return (NULL);
 	}
-	return ((void *)temp);
+	byte = 1;
+	while (byte > 0 && !ft_strchr(line, '\n'))
+	{
+		byte = read(fd, buffer, BUFFER_SIZE);
+		if (byte < 0)
+		{
+			free(buffer);
+			free(line);
+			return (NULL);
+		}
+		buffer[byte] = '\0';
+		line = ft_strjoin(line, buffer);
+		if (!line)
+			return (free(buffer), NULL);
+	}
+	free (buffer);
+	return (line);
+}
+
+static char	*extract(char *line)
+{
+	size_t	length;
+
+	if (!line || line[0] == '\0')
+		return (NULL);
+	length = 0;
+	while (line[length] && line[length] != '\n')
+		length++;
+	if (line[length] == '\n')
+		length++;
+	return (ft_substr(line, 0, length));
 }
 
 char	*get_next_line(int fd)
 {
-	int		byte_read;
-	char	*buffer_box;
+	static char	*content;
+	char		*line;
 
-	buffer_box = ft_calloc(3 + 1, sizeof(char));
-	if (buffer_box == NULL)
+	if (BUFFER_SIZE <= 0 || fd < 0)
 		return (NULL);
-	byte_read = read(fd, buffer_box, 3);
-	if (byte_read <= 0)
-		return (NULL);
-	return (buffer_box);
+	content = write_line(fd, content);
+	line = extract(content);
+	return (line);
 }
 
 int	main()
