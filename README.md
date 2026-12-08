@@ -38,28 +38,22 @@ cc -Wall -Wextra -Werror -D BUFFER_SIZE=42 get_next_line.c get_next_line_utils.c
  
 Include the header and call the function in a loop until it returns `NULL`. The caller must free every returned line.
  
+Build with a test program that calls `get_next_line`:
+
+```sh
+cc -Wall -Wextra -Werror -D BUFFER_SIZE=42 \
+  get_next_line.c get_next_line_utils.c your_test.c
+```
+
+Example call pattern:
+
 ```c
-#include <fcntl.h>
-#include <stdio.h>
-#include "get_next_line.h"
- 
-int	main(void)
+char *line;
+
+while ((line = get_next_line(fd)) != NULL)
 {
-	int		fd;
-	char	*line;
- 
-	fd = open("file.txt", O_RDONLY);
-	if (fd < 0)
-		return (1);
-	line = get_next_line(fd);
-	while (line)
-	{
-		printf("%s", line);
-		free(line);
-		line = get_next_line(fd);
-	}
-	close(fd);
-	return (0);
+    /* Process line. */
+    free(line);
 }
 ```
  
