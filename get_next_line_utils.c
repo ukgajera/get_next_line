@@ -6,7 +6,7 @@
 /*   By: umgajera <umgajera@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 13:46:34 by umgajera          #+#    #+#             */
-/*   Updated: 2026/12/08 13:00:20 by umgajera         ###   ########.fr       */
+/*   Updated: 2026/12/08 16:06:43 by umgajera         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,7 +80,6 @@ char	*ft_strjoin(char const *s1, char const *s2)
 char	*ft_substr(char const *s, unsigned int start, size_t len)
 {
 	size_t		size;
-	size_t		actual_size;
 	char		*sub;
 	size_t		i;
 
@@ -90,11 +89,9 @@ char	*ft_substr(char const *s, unsigned int start, size_t len)
 	if (start >= size)
 		return (ft_strdup(""));
 	if (len > size - start)
-		actual_size = size - start + 1;
-	else
-		actual_size = len + 1;
-	sub = malloc(actual_size);
-	if (sub == NULL)
+		len = size - start;
+	sub = malloc(len + 1);
+	if (!sub)
 		return (NULL);
 	i = 0;
 	while (i < len)
@@ -117,9 +114,9 @@ char	*ft_strdup(const char *s)
 	size = ft_strlen(s) + 1;
 	tmpstr = (char *)malloc(size);
 	if (!tmpstr)
-		return (0);
+		return (NULL);
 	i = 0;
-	while (i < size)
+	while (s[i])
 	{
 		tmpstr[i] = s[i];
 		i++;

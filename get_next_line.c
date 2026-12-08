@@ -6,7 +6,7 @@
 /*   By: umgajera <umgajera@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 13:48:04 by umgajera          #+#    #+#             */
-/*   Updated: 2026/12/08 15:27:36 by umgajera         ###   ########.fr       */
+/*   Updated: 2026/12/08 17:13:28 by umgajera         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,7 +61,7 @@ static	char	*cut_line(char *line)
 	if (!line)
 		return (NULL);
 	newline = ft_strchr(line, '\n');
-	if (!newline && !newline[1])
+	if (!newline || !newline[1])
 	{
 		free (line);
 		return (NULL);
@@ -79,8 +79,20 @@ char	*get_next_line(int fd)
 
 	if (BUFFER_SIZE <= 0 || fd < 0)
 		return (NULL);
+	if (!content)
+		content = ft_strdup("");
+	if (!content)
+		return (NULL);
 	content = write_line(fd, content);
+	if (!content)
+		return (NULL);
 	line = extract(content);
+	if (!line)
+	{
+		free (content);
+		content = NULL;
+		return (NULL);
+	}
 	content = cut_line(content);
 	return (line);
 }
