@@ -6,10 +6,11 @@
 /*   By: umgajera <umgajera@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 13:48:04 by umgajera          #+#    #+#             */
-/*   Updated: 2026/12/08 17:13:28 by umgajera         ###   ########.fr       */
+/*   Updated: 2026/12/08 18:27:48 by umgajera         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include <stdlib.h>
 #include "get_next_line.h"
 
 static char	*write_line(int fd, char *line)
@@ -101,13 +102,14 @@ char	*get_next_line(int fd)
 // {
 // 	char	*line;
 
-// 	line = get_next_line(0);
-// 	int i = 2;
-// 	while (line && i-- > 0)
+// 	int fd = open("input.txt", O_RDONLY);
+// 	line = get_next_line(fd);
+// 	int i = 4;
+// 	while (i-- >= 0)
 // 	{
-// 		printf("%s", line);
+// 		printf("%s\n", line);
 // 		free(line);
-// 		line = get_next_line(0);
+// 		line = get_next_line(fd);
 // 	}
 // 	return (0);
 // }
