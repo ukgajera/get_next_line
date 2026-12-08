@@ -6,36 +6,31 @@
 /*   By: umgajera <umgajera@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 13:48:04 by umgajera          #+#    #+#             */
-/*   Updated: 2026/12/07 17:02:46 by umgajera         ###   ########.fr       */
+/*   Updated: 2026/12/08 15:27:36 by umgajera         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-
 static char	*write_line(int fd, char *line)
 {
 	char	*buffer;
-	size_t	byte;
+	char	*temp;
+	ssize_t	byte;
 
 	buffer = malloc(BUFFER_SIZE + 1);
 	if (!buffer)
-	{
-		free(buffer);
-		return (NULL);
-	}
+		return (free(line), NULL);
 	byte = 1;
 	while (byte > 0 && !ft_strchr(line, '\n'))
 	{
 		byte = read(fd, buffer, BUFFER_SIZE);
 		if (byte < 0)
-		{
-			free(buffer);
-			free(line);
-			return (NULL);
-		}
+			return (free (buffer), free(line), NULL);
 		buffer[byte] = '\0';
-		line = ft_strjoin(line, buffer);
+		temp = ft_strjoin(line, buffer);
+		free(line);
+		line = temp;
 		if (!line)
 			return (free(buffer), NULL);
 	}
@@ -57,6 +52,26 @@ static char	*extract(char *line)
 	return (ft_substr(line, 0, length));
 }
 
+static	char	*cut_line(char *line)
+{
+	char	*newline;
+	char	*rest;
+	size_t	began;
+
+	if (!line)
+		return (NULL);
+	newline = ft_strchr(line, '\n');
+	if (!newline && !newline[1])
+	{
+		free (line);
+		return (NULL);
+	}
+	began = (newline - line) + 1;
+	rest = ft_substr(line, began, ft_strlen(line) - began);
+	free(line);
+	return (rest);
+}
+
 char	*get_next_line(int fd)
 {
 	static char	*content;
@@ -66,22 +81,21 @@ char	*get_next_line(int fd)
 		return (NULL);
 	content = write_line(fd, content);
 	line = extract(content);
+	content = cut_line(content);
 	return (line);
 }
 
-int	main()
-{
-	char	*linecheck;
-	int		fd;
-	int		count;
+// int	main(void)
+// {
+// 	char	*line;
 
-	linecheck = get_next_line(0);
-	int	i = 2;
-	while (linecheck &&  i-- > 0)
-	{
-		printf("%s", linecheck);
-		free(linecheck);
-		linecheck = get_next_line(0);
-	}
-	return (0);
-}
+// 	line = get_next_line(0);
+// 	int i = 2;
+// 	while (line && i-- > 0)
+// 	{
+// 		printf("%s", line);
+// 		free(line);
+// 		line = get_next_line(0);
+// 	}
+// 	return (0);
+// }

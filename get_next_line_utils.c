@@ -6,7 +6,7 @@
 /*   By: umgajera <umgajera@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 13:46:34 by umgajera          #+#    #+#             */
-/*   Updated: 2026/12/07 15:43:16 by umgajera         ###   ########.fr       */
+/*   Updated: 2026/12/08 13:00:20 by umgajera         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 size_t	ft_strlen(const char *s);
 char	*ft_strchr(const char *s, int c);
-char	*ft_strjoin(char *s1, char const *s2);
+char	*ft_strjoin(char const *s1, char const *s2);
 char	*ft_substr(char const *s, unsigned int start, size_t len);
 char	*ft_strdup(const char *s);
 
@@ -34,9 +34,9 @@ char	*ft_strchr(const char *s, int c)
 {
 	int	i;
 
-	i = 0;
 	if (!s)
 		return (NULL);
+	i = 0;
 	while (s[i] != '\0')
 	{
 		if (s[i] == (char)c)
@@ -48,30 +48,32 @@ char	*ft_strchr(const char *s, int c)
 	return (NULL);
 }
 
-char	*ft_strjoin(char *s1, char const *s2)
+char	*ft_strjoin(char const *s1, char const *s2)
 {
 	int		len;
 	char	*temp;
 	int		i;
 	int		j;
 
-	i = 0;
-	len = ft_strlen(s1) + ft_strlen(s2);
 	if (!s1 || !s2)
 		return (NULL);
-	temp = malloc (sizeof(char) * (len + 1));
+	len = ft_strlen(s1) + ft_strlen(s2);
+	temp = malloc (sizeof(char const) * (len + 1));
 	if (!temp)
 		return (NULL);
-	while (s1 && s1[i])
+	i = 0;
+	while (s1[i])
 	{
 		temp[i] = s1[i];
 		i++;
 	}
 	j = 0;
 	while (s2[j])
-		temp[i++] = s2[j++];
-	temp[i] = '\0';
-	free(s1);
+	{
+		temp[i + j] = s2[j];
+		j++;
+	}
+	temp[i + j] = '\0';
 	return (temp);
 }
 
@@ -80,6 +82,7 @@ char	*ft_substr(char const *s, unsigned int start, size_t len)
 	size_t		size;
 	size_t		actual_size;
 	char		*sub;
+	size_t		i;
 
 	if (!s)
 		return (NULL);
@@ -93,7 +96,13 @@ char	*ft_substr(char const *s, unsigned int start, size_t len)
 	sub = malloc(actual_size);
 	if (sub == NULL)
 		return (NULL);
-	ft_strlcpy(sub, s + start, actual_size);
+	i = 0;
+	while (i < len)
+	{
+		sub[i] = s[start + i];
+		i++;
+	}
+	sub[i] = '\0';
 	return (sub);
 }
 
